@@ -21,9 +21,9 @@ func main() {
 	var queryStore gateway.QueryStore
 
 	if err != nil {
-		log.Printf("WARNING: ClickHouse unavailable (%v), using mock store for gRPC", err)
+		log.Printf("WARNING: ClickHouse unavailable (%v), using mock stores", err)
 		metricsStore = &gateway.MockStore{}
-		queryStore = nil // HTTP data endpoints will return 503
+		queryStore = &gateway.MockQueryStore{}
 	} else {
 		log.Printf("ClickHouse connected successfully")
 		// Use the same ClickHouseStore for both interfaces
