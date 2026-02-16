@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "kubecostai.fullname" . }}
+  labels:
+    {{- include "kubecostai.labels" . | nindent 4 }}
+data:
+  KUBECOSTAI_CLUSTER_ID: {{ .Values.config.clusterID | quote }}
+  KUBECOSTAI_API_KEY: {{ .Values.config.apiKey | quote }}
+  KUBECOSTAI_SERVER_ADDR: {{ .Values.config.serverAddr | quote }}
+  KUBECOSTAI_DCGM_ENDPOINT: {{ .Values.config.dcgmEndpoint | quote }}
+  KUBECOSTAI_COLLECT_INTERVAL: {{ .Values.config.collectInterval | quote }}
+  KUBECOSTAI_BATCH_SIZE: {{ .Values.config.batchSize | quote }}
+  KUBECOSTAI_MOCK_COLLECTOR: {{ .Values.config.mockCollector | quote }}

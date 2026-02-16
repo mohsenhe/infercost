@@ -1,0 +1,32 @@
+image:
+  repository: ghcr.io/kubecostai/agent
+  tag: latest
+  pullPolicy: IfNotPresent
+
+config:
+  clusterID: ""
+  apiKey: ""
+  serverAddr: "api.kubecostai.com:50051"
+  dcgmEndpoint: "http://localhost:9400"
+  collectInterval: "30s"
+  batchSize: 100
+  mockCollector: false
+
+resources:
+  limits:
+    cpu: 100m
+    memory: 64Mi
+  requests:
+    cpu: 50m
+    memory: 32Mi
+
+serviceAccount:
+  create: true
+  name: kubecostai-agent
+
+tolerations:
+  - key: nvidia.com/gpu
+    operator: Exists
+    effect: NoSchedule
+
+nodeSelector: {}
