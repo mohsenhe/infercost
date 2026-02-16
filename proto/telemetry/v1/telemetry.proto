@@ -1,0 +1,65 @@
+syntax = "proto3";
+package telemetry.v1;
+option go_package = "github.com/kubecostai/agent/pkg/telemetrypb;telemetrypb";
+
+import "google/protobuf/timestamp.proto";
+
+service TelemetryService {
+  rpc SendGPUMetrics(GPUMetricsBatch) returns (SendResponse);
+  rpc SendResourceSnapshots(ResourceSnapshotBatch) returns (SendResponse);
+}
+
+message GPUMetric {
+  string cluster_id = 1;
+  string node_name = 2;
+  string pod_name = 3;
+  string namespace = 4;
+  int32 gpu_index = 5;
+  string gpu_uuid = 6;
+  double utilization_percent = 7;
+  uint64 memory_used_bytes = 8;
+  uint64 memory_total_bytes = 9;
+  double power_draw_watts = 10;
+  double temperature_celsius = 11;
+  google.protobuf.Timestamp timestamp = 12;
+}
+
+message GPUMetricsBatch {
+  string cluster_id = 1;
+  string api_key = 2;
+  repeated GPUMetric metrics = 3;
+}
+
+message ResourceSnapshot {
+  string cluster_id = 1;
+  string pod_name = 2;
+  string namespace = 3;
+  string node_name = 4;
+  string node_type = 5;
+  int64 cpu_request_milli = 6;
+  int64 cpu_limit_milli = 7;
+  int64 memory_request_bytes = 8;
+  int64 memory_limit_bytes = 9;
+  int32 gpu_request = 10;
+  int32 gpu_limit = 11;
+  map<string, string> labels = 12;
+  map<string, string> annotations = 13;
+  string pod_phase = 14;
+  google.protobuf.Timestamp start_time = 15;
+  google.protobuf.Timestamp end_time = 16;
+  bool is_spot = 17;
+  double on_demand_hourly_cost = 18;
+  google.protobuf.Timestamp timestamp = 19;
+}
+
+message ResourceSnapshotBatch {
+  string cluster_id = 1;
+  string api_key = 2;
+  repeated ResourceSnapshot snapshots = 3;
+}
+
+message SendResponse {
+  bool success = 1;
+  string message = 2;
+  int32 accepted_count = 3;
+}
