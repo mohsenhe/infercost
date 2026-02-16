@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Download } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { OverviewCards } from "@/components/overview-cards";
 import { NamespaceCostsChart } from "@/components/charts/namespace-costs";
 import { CostTrendChart } from "@/components/charts/cost-trend";
@@ -10,6 +12,7 @@ import {
   getNamespaceCosts,
   getGPUUtilization,
 } from "@/lib/api";
+import { exportToCSV } from "@/lib/csv-export";
 import type { ClusterOverview, NamespaceCost, GPUUtilPoint } from "@/types";
 
 const DEFAULT_CLUSTER = "default";
@@ -49,13 +52,33 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight">
-          Cluster Overview
-        </h1>
-        <p className="text-muted-foreground">
-          GPU usage and cost attribution for your Kubernetes cluster.
-        </p>
+      <div className="flex items-start justify-between">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight">
+            Cluster Overview
+          </h1>
+          <p className="text-muted-foreground">
+            GPU usage and cost attribution for your Kubernetes cluster.
+          </p>
+        </div>
+        <Button
+          variant="outline"
+          size="sm"
+          disabled={loading}
+          onClick={() => {
+            const rows = namespaces.map((ns) => ({
+              namespace: ns.namespace,
+              gpu_hours: ns.gpu_hours,
+              avg_utilization: ns.avg_utilization,
+              pod_count: ns.pod_count,
+            }));
+            const date = new Date().toISOString().slice(0, 10);
+            exportToCSV(rows, `infercost-namespaces-${date}.csv`);
+          }}
+        >
+          <Download className="size-4" />
+          Export CSV
+        </Button>
       </div>
 
       {error && (

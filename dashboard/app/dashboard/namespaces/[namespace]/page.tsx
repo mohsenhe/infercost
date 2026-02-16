@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -21,6 +21,7 @@ import {
 } from "@/components/ui/table";
 import { WorkloadCostsChart } from "@/components/charts/workload-costs";
 import { getWorkloadCosts, getNamespaceCosts } from "@/lib/api";
+import { exportToCSV } from "@/lib/csv-export";
 import type { WorkloadCost, NamespaceCost } from "@/types";
 
 const DEFAULT_CLUSTER = "default";
@@ -84,12 +85,36 @@ export default function NamespaceDrillDownPage() {
           <span className="mx-2">/</span>
           <span className="text-foreground font-medium">{decodeURIComponent(namespace)}</span>
         </nav>
-        <h1 className="text-3xl font-bold tracking-tight">
-          {decodeURIComponent(namespace)}
-        </h1>
-        <p className="text-muted-foreground">
-          Workload GPU usage for this namespace.
-        </p>
+        <div className="flex items-start justify-between">
+          <div>
+            <h1 className="text-3xl font-bold tracking-tight">
+              {decodeURIComponent(namespace)}
+            </h1>
+            <p className="text-muted-foreground">
+              Workload GPU usage for this namespace.
+            </p>
+          </div>
+          <Button
+            variant="outline"
+            size="sm"
+            disabled={loading}
+            onClick={() => {
+              const rows = sortedWorkloads.map((w) => ({
+                pod_name: w.pod_name,
+                gpu_hours: w.gpu_hours,
+                avg_utilization: w.avg_utilization,
+              }));
+              const date = new Date().toISOString().slice(0, 10);
+              exportToCSV(
+                rows,
+                `infercost-${encodeURIComponent(namespace)}-workloads-${date}.csv`
+              );
+            }}
+          >
+            <Download className="size-4" />
+            Export CSV
+          </Button>
+        </div>
       </div>
 
       {error && (
