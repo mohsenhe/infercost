@@ -34,8 +34,8 @@ export function NamespaceCostsChart({
     .sort((a, b) => b.gpu_hours - a.gpu_hours)
     .slice(0, 10);
 
-  function handleBarClick(data: BarRectangleItem) {
-    const entry = data.payload as NamespaceCost | undefined;
+  function handleBarClick(barItem: BarRectangleItem) {
+    const entry = barItem.payload as NamespaceCost | undefined;
     if (entry?.namespace) {
       router.push(`/dashboard/namespaces/${encodeURIComponent(entry.namespace)}`);
     }

@@ -39,7 +39,7 @@ export function getWorkloadCosts(
   days = 7
 ): Promise<WorkloadCost[]> {
   return fetchJSON<WorkloadCost[]>(
-    `/api/v1/clusters/${clusterId}/namespaces/${namespace}/workloads?days=${days}`
+    `/api/v1/clusters/${encodeURIComponent(clusterId)}/namespaces/${encodeURIComponent(namespace)}/workloads?days=${days}`
   );
 }
 

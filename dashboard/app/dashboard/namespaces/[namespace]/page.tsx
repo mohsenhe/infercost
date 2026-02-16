@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
+import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -33,6 +34,11 @@ export default function NamespaceDrillDownPage() {
   const [namespaceSummary, setNamespaceSummary] = useState<NamespaceCost | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  const sortedWorkloads = useMemo(
+    () => [...workloads].sort((a, b) => b.gpu_hours - a.gpu_hours),
+    [workloads]
+  );
 
   useEffect(() => {
     async function fetchData() {
@@ -72,12 +78,9 @@ export default function NamespaceDrillDownPage() {
           Back to Dashboard
         </Button>
         <nav className="text-sm text-muted-foreground">
-          <span
-            className="cursor-pointer hover:text-foreground transition-colors"
-            onClick={() => router.push("/dashboard")}
-          >
+          <Link href="/dashboard" className="hover:text-foreground transition-colors">
             Dashboard
-          </span>
+          </Link>
           <span className="mx-2">/</span>
           <span className="text-foreground font-medium">{decodeURIComponent(namespace)}</span>
         </nav>
@@ -157,7 +160,7 @@ export default function NamespaceDrillDownPage() {
       </div>
 
       {/* Workload chart */}
-      <WorkloadCostsChart data={workloads} loading={loading} />
+      <WorkloadCostsChart data={sortedWorkloads} loading={loading} />
 
       {/* Workload table */}
       <Card>
@@ -167,7 +170,7 @@ export default function NamespaceDrillDownPage() {
         <CardContent>
           {loading ? (
             <div className="h-[200px] w-full animate-pulse rounded bg-muted" />
-          ) : workloads.length === 0 ? (
+          ) : sortedWorkloads.length === 0 ? (
             <div className="flex h-[200px] items-center justify-center text-muted-foreground">
               No workload data available
             </div>
@@ -181,9 +184,7 @@ export default function NamespaceDrillDownPage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {[...workloads]
-                  .sort((a, b) => b.gpu_hours - a.gpu_hours)
-                  .map((workload) => (
+                {sortedWorkloads.map((workload) => (
                     <TableRow key={workload.pod_name}>
                       <TableCell className="font-medium">
                         {workload.pod_name}
