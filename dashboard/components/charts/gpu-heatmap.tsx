@@ -22,20 +22,19 @@ interface HeatmapCell {
   label: string;
 }
 
-/** Return a Tailwind background class based on utilization percentage. */
+const UTILIZATION_BANDS = [
+  { max: 20, color: "bg-green-500", label: "Low / Idle", range: "0-20%" },
+  { max: 50, color: "bg-yellow-500", label: "Moderate", range: "20-50%" },
+  { max: 80, color: "bg-orange-500", label: "Good", range: "50-80%" },
+  { max: 100, color: "bg-red-500", label: "Saturated", range: "80-100%" },
+] as const;
+
 function utilizationColorClass(utilization: number): string {
-  if (utilization < 20) return "bg-green-500";
-  if (utilization < 50) return "bg-yellow-500";
-  if (utilization < 80) return "bg-orange-500";
-  return "bg-red-500";
+  return (UTILIZATION_BANDS.find((b) => utilization < b.max) ?? UTILIZATION_BANDS[UTILIZATION_BANDS.length - 1]).color;
 }
 
-/** Return a human-readable label for the utilization band. */
 function utilizationBandLabel(utilization: number): string {
-  if (utilization < 20) return "Low / Idle";
-  if (utilization < 50) return "Moderate";
-  if (utilization < 80) return "Good";
-  return "Saturated";
+  return (UTILIZATION_BANDS.find((b) => utilization < b.max) ?? UTILIZATION_BANDS[UTILIZATION_BANDS.length - 1]).label;
 }
 
 /** Truncate a GPU UUID for display (first 12 chars). */
@@ -173,22 +172,12 @@ export function GPUHeatmap({ data, loading }: GPUHeatmapProps) {
             {/* Legend */}
             <div className="mt-4 flex items-center gap-4 text-xs text-muted-foreground">
               <span className="font-medium">Utilization:</span>
-              <div className="flex items-center gap-1">
-                <div className="h-3 w-3 rounded-sm bg-green-500" />
-                <span>0-20%</span>
-              </div>
-              <div className="flex items-center gap-1">
-                <div className="h-3 w-3 rounded-sm bg-yellow-500" />
-                <span>20-50%</span>
-              </div>
-              <div className="flex items-center gap-1">
-                <div className="h-3 w-3 rounded-sm bg-orange-500" />
-                <span>50-80%</span>
-              </div>
-              <div className="flex items-center gap-1">
-                <div className="h-3 w-3 rounded-sm bg-red-500" />
-                <span>80-100%</span>
-              </div>
+              {UTILIZATION_BANDS.map((band) => (
+                <div key={band.range} className="flex items-center gap-1">
+                  <div className={`h-3 w-3 rounded-sm ${band.color}`} />
+                  <span>{band.range}</span>
+                </div>
+              ))}
             </div>
 
             {/* Tooltip (rendered via portal-like fixed positioning) */}
