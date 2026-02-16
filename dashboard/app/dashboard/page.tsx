@@ -1,0 +1,74 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { OverviewCards } from "@/components/overview-cards";
+import { NamespaceCostsChart } from "@/components/charts/namespace-costs";
+import { CostTrendChart } from "@/components/charts/cost-trend";
+import {
+  getClusterOverview,
+  getNamespaceCosts,
+  getGPUUtilization,
+} from "@/lib/api";
+import type { ClusterOverview, NamespaceCost, GPUUtilPoint } from "@/types";
+
+const DEFAULT_CLUSTER = "default";
+
+export default function DashboardPage() {
+  const [overview, setOverview] = useState<ClusterOverview | null>(null);
+  const [namespaces, setNamespaces] = useState<NamespaceCost[]>([]);
+  const [utilization, setUtilization] = useState<GPUUtilPoint[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    async function fetchData() {
+      setLoading(true);
+      setError(null);
+      try {
+        const [overviewData, namespaceData, utilData] = await Promise.all([
+          getClusterOverview(DEFAULT_CLUSTER),
+          getNamespaceCosts(DEFAULT_CLUSTER),
+          getGPUUtilization(DEFAULT_CLUSTER),
+        ]);
+        setOverview(overviewData);
+        setNamespaces(namespaceData);
+        setUtilization(utilData);
+      } catch (err) {
+        console.error("Failed to fetch dashboard data:", err);
+        setError(
+          err instanceof Error ? err.message : "Failed to load dashboard data"
+        );
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchData();
+  }, []);
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-3xl font-bold tracking-tight">
+          Cluster Overview
+        </h1>
+        <p className="text-muted-foreground">
+          GPU usage and cost attribution for your Kubernetes cluster.
+        </p>
+      </div>
+
+      {error && (
+        <div className="rounded-lg border border-destructive/50 bg-destructive/10 p-4 text-sm text-destructive">
+          {error}
+        </div>
+      )}
+
+      <OverviewCards data={overview} loading={loading} />
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        <NamespaceCostsChart data={namespaces} loading={loading} />
+        <CostTrendChart data={utilization} loading={loading} />
+      </div>
+    </div>
+  );
+}
