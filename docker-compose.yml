@@ -1,0 +1,41 @@
+version: "3.8"
+
+services:
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.8
+    ports:
+      - "8123:8123"
+      - "9000:9000"
+    volumes:
+      - clickhouse-data:/var/lib/clickhouse
+      - ./backend/internal/store/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "8080:8080"
+      - "50051:50051"
+    environment:
+      KUBECOSTAI_GRPC_ADDR: ":50051"
+      KUBECOSTAI_HTTP_ADDR: ":8080"
+      KUBECOSTAI_API_KEY: "dev-key"
+      KUBECOSTAI_CLICKHOUSE_DSN: "clickhouse://clickhouse:9000/kubecostai"
+    depends_on:
+      - clickhouse
+
+  agent:
+    build:
+      context: ./agent
+    environment:
+      KUBECOSTAI_CLUSTER_ID: "local-dev"
+      KUBECOSTAI_API_KEY: "dev-key"
+      KUBECOSTAI_SERVER_ADDR: "backend:50051"
+      KUBECOSTAI_MOCK_COLLECTOR: "true"
+      KUBECOSTAI_MOCK_GPU_COUNT: "4"
+      KUBECOSTAI_COLLECT_INTERVAL: "10s"
+    depends_on:
+      - backend
+
+volumes:
+  clickhouse-data:
