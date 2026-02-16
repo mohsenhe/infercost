@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { OverviewCards } from "@/components/overview-cards";
 import { NamespaceCostsChart } from "@/components/charts/namespace-costs";
 import { CostTrendChart } from "@/components/charts/cost-trend";
+import { GPUHeatmap } from "@/components/charts/gpu-heatmap";
 import {
   getClusterOverview,
   getNamespaceCosts,
@@ -69,6 +70,8 @@ export default function DashboardPage() {
         <NamespaceCostsChart data={namespaces} loading={loading} />
         <CostTrendChart data={utilization} loading={loading} />
       </div>
+
+      <GPUHeatmap data={utilization} loading={loading} />
     </div>
   );
 }
