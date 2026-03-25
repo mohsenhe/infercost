@@ -6,7 +6,7 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "InferCost — AI Infrastructure Cost Attribution",
+  title: "KubeCostAI — AI Infrastructure Cost Attribution",
   description: "See where your GPU and LLM spend goes.",
 };
 

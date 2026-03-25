@@ -16,7 +16,7 @@ export default function DashboardLayout({
         <div className="container flex h-14 items-center justify-between px-6">
           <div className="flex items-center gap-2">
             <span className="text-xl font-bold tracking-tight">
-              InferCost
+              KubeCostAI
             </span>
             <span className="hidden text-sm text-muted-foreground sm:inline">
               GPU Cost Attribution

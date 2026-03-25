@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import {
   BarChart,
   Bar,
@@ -8,6 +9,7 @@ import {
   CartesianGrid,
   Tooltip,
   ResponsiveContainer,
+  type BarRectangleItem,
 } from "recharts";
 import {
   Card,
@@ -26,9 +28,18 @@ export function NamespaceCostsChart({
   data,
   loading,
 }: NamespaceCostsChartProps) {
+  const router = useRouter();
+
   const chartData = [...data]
     .sort((a, b) => b.gpu_hours - a.gpu_hours)
     .slice(0, 10);
+
+  function handleBarClick(barItem: BarRectangleItem) {
+    const entry = barItem.payload as NamespaceCost | undefined;
+    if (entry?.namespace) {
+      router.push(`/dashboard/namespaces/${encodeURIComponent(entry.namespace)}`);
+    }
+  }
 
   return (
     <Card>
@@ -71,6 +82,8 @@ export function NamespaceCostsChart({
                 fill="hsl(var(--chart-1))"
                 radius={[4, 4, 0, 0]}
                 name="GPU Hours"
+                className="cursor-pointer"
+                onClick={handleBarClick}
               />
             </BarChart>
           </ResponsiveContainer>
