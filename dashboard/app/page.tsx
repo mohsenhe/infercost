@@ -14,8 +14,8 @@ export default function Home() {
       <header className="sticky top-0 z-50 border-b border-gray-100 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60">
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
           <Link href="/" className="flex items-center gap-2 text-xl font-bold tracking-tight" style={{ color: "#0E314C" }}>
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-white text-sm font-bold" style={{ background: "linear-gradient(135deg, #23BDB8, #43E794)" }}>IC</span>
-            InferCost
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-white text-sm font-bold" style={{ background: "linear-gradient(135deg, #23BDB8, #43E794)" }}>KC</span>
+            KubeCostAI
           </Link>
           <div className="hidden items-center gap-8 md:flex">
             <a href="#problem" className="text-sm font-medium hover:opacity-80" style={{ color: "#6084A4" }}>Problem</a>
@@ -54,7 +54,7 @@ export default function Home() {
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-8" style={{ color: "#6084A4" }}>
             Organizations spend $60K+/month on GPU compute and LLM APIs with zero visibility
-            into which team, model, or experiment is burning money. InferCost fixes that.
+            into which team, model, or experiment is burning money. KubeCostAI fixes that.
           </p>
           <div className="mt-10 flex items-center justify-center gap-4">
             <Link href="/sign-in" className="rounded px-8 py-3.5 text-sm font-semibold uppercase tracking-wide text-white shadow-sm hover:opacity-90" style={{ backgroundColor: "#44CE6F" }}>
@@ -93,7 +93,7 @@ export default function Home() {
             {/* Before */}
             <div className="rounded-lg border-2 bg-white p-8 shadow-sm" style={{ borderColor: "rgba(247,138,203,0.4)" }}>
               <div className="mb-5 inline-block rounded-full px-4 py-1 text-sm font-semibold text-white" style={{ backgroundColor: "#C679E3" }}>
-                Without InferCost
+                Without KubeCostAI
               </div>
               <ul className="space-y-4" style={{ color: "#6084A4" }}>
                 {[
@@ -114,7 +114,7 @@ export default function Home() {
             {/* After */}
             <div className="rounded-lg border-2 bg-white p-8 shadow-sm" style={{ borderColor: "rgba(68,206,111,0.4)" }}>
               <div className="mb-5 inline-block rounded-full px-4 py-1 text-sm font-semibold text-white" style={{ backgroundColor: "#44CE6F" }}>
-                With InferCost
+                With KubeCostAI
               </div>
               <ul className="space-y-4" style={{ color: "#6084A4" }}>
                 {[
@@ -139,7 +139,7 @@ export default function Home() {
       <section id="how-it-works" className="py-20" style={{ backgroundColor: "#F7FAFD" }}>
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <SectionTitle
-            title="How InferCost Works"
+            title="How KubeCostAI Works"
             subtitle="Three simple steps. Five minutes to deploy. Instant cost visibility."
           />
 
@@ -160,7 +160,7 @@ export default function Home() {
                 <div className="mt-4 overflow-hidden rounded-lg" style={{ backgroundColor: "#0E314C" }}>
                   <div className="p-4">
                     <code className="text-sm" style={{ color: "#43E794" }}>
-                      $ helm install infercost infercost/agent \<br />
+                      $ helm install kubecostai kubecostai/agent \<br />
                       &nbsp;&nbsp;--set apiKey=YOUR_KEY \<br />
                       &nbsp;&nbsp;--set clusterName=prod-gpu-cluster
                     </code>
@@ -257,7 +257,7 @@ export default function Home() {
                     Your Kubernetes Cluster
                   </p>
                   <div className="space-y-3">
-                    <ArchBox color="#CDF1D8" borderColor="#44CE6F" title="InferCost Agent" subtitle="DaemonSet — 1 per GPU node">
+                    <ArchBox color="#CDF1D8" borderColor="#44CE6F" title="KubeCostAI Agent" subtitle="DaemonSet — 1 per GPU node">
                       <ul className="mt-1.5 space-y-0.5 text-xs" style={{ color: "#6084A4" }}>
                         <li>&bull; DCGM Metrics Collector</li>
                         <li>&bull; K8s Pod/Node Watcher</li>
@@ -289,10 +289,10 @@ export default function Home() {
                   </div>
                 </div>
 
-                {/* RIGHT: InferCost SaaS */}
+                {/* RIGHT: KubeCostAI SaaS */}
                 <div className="rounded-xl p-5" style={{ backgroundColor: "#F7FAFD", border: "2px dashed #C679E3" }}>
                   <p className="mb-4 text-center text-xs font-bold uppercase tracking-widest" style={{ color: "#C679E3" }}>
-                    InferCost SaaS
+                    KubeCostAI SaaS
                   </p>
                   <div className="space-y-3">
                     <ArchBox color="#CDF1D8" borderColor="#44CE6F" title="API Gateway" subtitle="Go — receives & authenticates telemetry" />
@@ -382,7 +382,7 @@ export default function Home() {
             {[
               { step: "GPU Silicon", detail: "NVIDIA GPUs expose real-time metrics via DCGM: utilization %, memory used/free, power draw in watts, temperature. Each metric is tagged with a unique GPU UUID.", arrow: true },
               { step: "DCGM Exporter", detail: "Standard NVIDIA component that scrapes GPU metrics and exposes them as Prometheus-format metrics. No custom drivers or kernel modules needed.", arrow: true },
-              { step: "InferCost Agent", detail: "Correlates GPU metrics with K8s metadata: which pod uses which GPU, what namespace, what team label, spot or on-demand? Batches and compresses data.", arrow: true },
+              { step: "KubeCostAI Agent", detail: "Correlates GPU metrics with K8s metadata: which pod uses which GPU, what namespace, what team label, spot or on-demand? Batches and compresses data.", arrow: true },
               { step: "gRPC Transport", detail: "Telemetry shipped via gRPC with Protocol Buffers and mutual TLS. Efficient binary protocol — typically 10x smaller than JSON over HTTP.", arrow: true },
               { step: "ClickHouse Storage", detail: "MergeTree tables with time-based partitioning and TTL policies. Materialized views pre-aggregate hourly cost summaries. Queries across months return in milliseconds.", arrow: true },
               { step: "Cost Attribution", detail: "GPU-hours multiplied by instance pricing from AWS/GCP billing APIs. Factors in spot discounts (typically 70% off). Aggregates by team, namespace, model, experiment, time range.", arrow: false },
@@ -513,7 +513,7 @@ export default function Home() {
                 <li className="flex gap-2"><span style={{ color: "#44CE6F" }}>&#x2713;</span> Dedicated support &amp; SLA</li>
                 <li className="flex gap-2"><span style={{ color: "#44CE6F" }}>&#x2713;</span> SSO / SAML</li>
               </ul>
-              <a href="mailto:contact@infercost.ai" className="mt-8 block rounded px-4 py-2.5 text-center text-sm font-semibold uppercase tracking-wide" style={{ backgroundColor: "#0E314C", color: "#FFFFFF" }}>
+              <a href="#" className="mt-8 block rounded px-4 py-2.5 text-center text-sm font-semibold uppercase tracking-wide" style={{ backgroundColor: "#0E314C", color: "#FFFFFF" }}>
                 Contact Sales
               </a>
             </div>
@@ -574,12 +574,12 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="flex flex-col items-center justify-between gap-6 sm:flex-row">
             <div className="flex items-center gap-2">
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-md text-white text-xs font-bold" style={{ background: "linear-gradient(135deg, #23BDB8, #43E794)" }}>IC</span>
-              <span className="text-sm font-semibold" style={{ color: "#0E314C" }}>InferCost</span>
+              <span className="inline-flex h-7 w-7 items-center justify-center rounded-md text-white text-xs font-bold" style={{ background: "linear-gradient(135deg, #23BDB8, #43E794)" }}>KC</span>
+              <span className="text-sm font-semibold" style={{ color: "#0E314C" }}>KubeCostAI</span>
             </div>
-            <p className="text-sm" style={{ color: "#6084A4" }}>&copy; 2026 InferCost. All rights reserved.</p>
+            <p className="text-sm" style={{ color: "#6084A4" }}>&copy; 2026 KubeCostAI. All rights reserved.</p>
             <div className="flex gap-6">
-              <a href="mailto:contact@infercost.ai" className="text-sm hover:opacity-80" style={{ color: "#6084A4" }}>Contact</a>
+              <a href="#" className="text-sm hover:opacity-80" style={{ color: "#6084A4" }}>Contact</a>
               <a href="#" className="text-sm hover:opacity-80" style={{ color: "#6084A4" }}>Privacy</a>
               <a href="#" className="text-sm hover:opacity-80" style={{ color: "#6084A4" }}>Terms</a>
             </div>

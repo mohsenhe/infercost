@@ -8,7 +8,7 @@ export default function SignInPage() {
       <div className="w-full max-w-sm space-y-6 rounded-2xl border border-gray-200 bg-white p-8 shadow-sm">
         <div className="text-center">
           <h1 className="text-2xl font-bold tracking-tight text-gray-900">
-            InferCost
+            KubeCostAI
           </h1>
           <p className="mt-2 text-sm text-gray-600">
             Sign in to your account

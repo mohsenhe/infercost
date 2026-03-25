@@ -3,6 +3,12 @@
 import { useEffect, useState } from "react";
 import { Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { OverviewCards } from "@/components/overview-cards";
 import { NamespaceCostsChart } from "@/components/charts/namespace-costs";
 import { CostTrendChart } from "@/components/charts/cost-trend";
@@ -13,9 +19,48 @@ import {
   getGPUUtilization,
 } from "@/lib/api";
 import { exportToCSV } from "@/lib/csv-export";
-import type { ClusterOverview, NamespaceCost, GPUUtilPoint } from "@/types";
+import { BudgetAlerts } from "@/components/budget-alerts";
+import type {
+  ClusterOverview,
+  NamespaceCost,
+  GPUUtilPoint,
+  BudgetAlert,
+} from "@/types";
 
 const DEFAULT_CLUSTER = "default";
+
+const DEMO_ALERTS: BudgetAlert[] = [
+  {
+    id: "alert-1",
+    severity: "critical",
+    message:
+      'Namespace "ml-training" exceeded $5,000/week budget (currently $6,230)',
+    namespace: "ml-training",
+    current_spend: 6230,
+    threshold: 5000,
+    triggered_at: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(), // 2 hours ago
+  },
+  {
+    id: "alert-2",
+    severity: "warning",
+    message:
+      'Namespace "inference" at 85% of $3,000/week budget (currently $2,550)',
+    namespace: "inference",
+    current_spend: 2550,
+    threshold: 3000,
+    triggered_at: new Date(Date.now() - 5 * 60 * 60 * 1000).toISOString(), // 5 hours ago
+  },
+  {
+    id: "alert-3",
+    severity: "warning",
+    message:
+      'Daily spend 2.3x rolling average for "dev-experiments"',
+    namespace: "dev-experiments",
+    current_spend: 1840,
+    threshold: 800,
+    triggered_at: new Date(Date.now() - 45 * 60 * 1000).toISOString(), // 45 minutes ago
+  },
+];
 
 export default function DashboardPage() {
   const [overview, setOverview] = useState<ClusterOverview | null>(null);
@@ -73,7 +118,7 @@ export default function DashboardPage() {
               pod_count: ns.pod_count,
             }));
             const date = new Date().toISOString().slice(0, 10);
-            exportToCSV(rows, `infercost-namespaces-${date}.csv`);
+            exportToCSV(rows, `kubecostai-namespaces-${date}.csv`);
           }}
         >
           <Download className="size-4" />
@@ -95,6 +140,15 @@ export default function DashboardPage() {
       </div>
 
       <GPUHeatmap data={utilization} loading={loading} />
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Budget Alerts</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <BudgetAlerts alerts={DEMO_ALERTS} />
+        </CardContent>
+      </Card>
     </div>
   );
 }

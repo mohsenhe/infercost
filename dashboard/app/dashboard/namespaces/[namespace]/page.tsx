@@ -107,7 +107,7 @@ export default function NamespaceDrillDownPage() {
               const date = new Date().toISOString().slice(0, 10);
               exportToCSV(
                 rows,
-                `infercost-${encodeURIComponent(namespace)}-workloads-${date}.csv`
+                `kubecostai-${encodeURIComponent(namespace)}-workloads-${date}.csv`
               );
             }}
           >
