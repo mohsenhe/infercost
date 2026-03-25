@@ -25,3 +25,13 @@ export interface GPUUtilPoint {
   avg_utilization: number;
   avg_memory: number;
 }
+
+export interface BudgetAlert {
+  id: string;
+  severity: "warning" | "critical";
+  message: string;
+  namespace: string;
+  current_spend: number;
+  threshold: number;
+  triggered_at: string;
+}
